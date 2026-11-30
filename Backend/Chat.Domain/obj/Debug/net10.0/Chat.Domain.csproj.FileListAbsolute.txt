@@ -1,0 +1,12 @@
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/bin/Debug/net10.0/Chat.Domain.deps.json
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/bin/Debug/net10.0/Chat.Domain.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/bin/Debug/net10.0/Chat.Domain.pdb
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.AssemblyInfoInputs.cache
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.AssemblyInfo.cs
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.csproj.CoreCompileInputs.cache
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.sourcelink.json
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/refint/Chat.Domain.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/Chat.Domain.pdb
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Domain/obj/Debug/net10.0/ref/Chat.Domain.dll
