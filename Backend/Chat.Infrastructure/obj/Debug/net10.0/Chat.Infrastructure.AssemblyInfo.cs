@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Chat.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc9eeb3299b327bdc8c39c24281fa27f98eb7c23")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+717aa62dfbab749df3850bb6bbc503a06294240c")]
 [assembly: System.Reflection.AssemblyProductAttribute("Chat.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Chat.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

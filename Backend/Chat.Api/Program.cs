@@ -23,6 +23,9 @@ builder.Services.AddScoped<IProfileService,ProfileService>();
 builder.Services.AddScoped<IMessageRepository,MessageRepository>();
 builder.Services.AddScoped<IMessageService,MessageService>();
 
+builder.Services.AddHttpClient<IAiChatService,AiChatService>();
+
+
 
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")
