@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using Chat.Infrastructure.Services;
 
 var builder=WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,8 @@ builder.Services.AddScoped<IMessageRepository,MessageRepository>();
 builder.Services.AddScoped<IMessageService,MessageService>();
 builder.Services.AddScoped<IPostRepository,PostRepository>();
 builder.Services.AddScoped<IPostService,PostService>();
+
+builder.Services.AddScoped<IImageStorageService,CloudinaryImageStorageService>();
 
 builder.Services.AddHttpClient<IAiChatService,AiChatService>();
 

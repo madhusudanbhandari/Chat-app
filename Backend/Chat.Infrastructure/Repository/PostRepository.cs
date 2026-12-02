@@ -43,6 +43,14 @@ public class PostRepository:IPostRepository
         return posts;
     }
 
+    public async Task<List<Posts>> GetAllPosts()
+    {
+        return await _context.Posts
+                            .Include(p=>p.Likes)
+                            .Include(p=>p.Comments)
+                            .ToListAsync();
+    } 
+
     public async Task AddLike(Likes likes)
     {
         await _context.Likes.AddAsync(likes);

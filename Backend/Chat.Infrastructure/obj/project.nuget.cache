@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "URDh7NGVm2o=",
+  "dgSpecHash": "49jV4ggoZgo=",
   "success": true,
   "projectFilePath": "/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Infrastructure/Chat.Infrastructure.csproj",
   "expectedPackageFiles": [
     "/Users/madhusudanbhandari/.nuget/packages/bcrypt.net-next/4.2.0/bcrypt.net-next.4.2.0.nupkg.sha512",
+    "/Users/madhusudanbhandari/.nuget/packages/cloudinarydotnet/1.29.3/cloudinarydotnet.1.29.3.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.0/microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.build/17.7.2/microsoft.build.17.7.2.nupkg.sha512",

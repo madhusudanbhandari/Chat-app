@@ -9,6 +9,7 @@ public interface IPostRepository
     public Task<Posts?> GetPostById(int id);
     public Task<List<Posts>> GetPostsByUserId(int userId);
 
+    public Task<List<Posts>> GetAllPosts();
     public Task AddLike(Likes like);
     public Task AddComment(Comments comments);
 

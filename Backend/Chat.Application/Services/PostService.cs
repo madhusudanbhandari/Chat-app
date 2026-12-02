@@ -1,3 +1,4 @@
+using System.Formats.Asn1;
 using Chat.Application.Dtos;
 using Chat.Application.Interface;
 using Chat.Domain.Entities;
@@ -7,18 +8,56 @@ namespace Chat.Application.Service;
 public class PostService:IPostService
 {
     private readonly IPostRepository _repository;
+    private readonly IImageStorageService _imageStorage;
 
-    public PostService(IPostRepository postRepository)
+    public PostService(IPostRepository postRepository,IImageStorageService imageStorage)
     {
         _repository=postRepository;
+        _imageStorage=imageStorage;
     }
 
     public async Task<ViewPostDto> CreatePost(int userId,CreatePostDto dto)
     {
+        var imageUrl=string.Empty;
+
+        if (dto.ImageUrl != null)
+        {
+            if (dto.ImageUrl.Length > 5 * 1024 * 1024)
+            {
+                throw new ArgumentException(
+                    "Image size cannot exceed 5 MB."
+                );
+            }
+
+            var allowedTypes = new[]
+            {
+                "image/jpeg",
+                "image/png",
+                "image/webp",
+                "image/gif"
+            };
+
+            if (!allowedTypes.Contains(dto.ImageUrl.ContentType))
+            {
+                throw new ArgumentException(
+                    "Only JPEG, PNG, WEBP and GIF images are allowed."
+                );
+            }
+
+            using var stream = dto.ImageUrl.OpenReadStream();
+
+
+            imageUrl = await _imageStorage.UploadImageAsync(
+                stream,
+                dto.ImageUrl.FileName
+            );
+        }
+
+
         var post=new Posts
         {
             Content=dto.Content,
-            ImageUrl=dto.ImageUrl,
+            ImageUrl=imageUrl,
             UserId=userId,
         };
 
@@ -98,5 +137,20 @@ public class PostService:IPostService
         await _repository.SaveChangesAsync();
 
 
+    }
+
+    public async Task<List<ViewPostDto>> ViewAllPosts()
+    {
+        var posts=await _repository.GetAllPosts();
+
+        return posts.Select(post=> new ViewPostDto
+        {
+            Id=post.Id,
+            Content=post.Content,
+            Comments=post.Comments,
+            Likes=post.Likes,
+            ImageUrl=post.ImageUrl,
+            UserId=post.UserId
+        }).ToList();
     }
 }

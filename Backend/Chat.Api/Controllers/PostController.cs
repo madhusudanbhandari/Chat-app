@@ -20,7 +20,7 @@ public class PostController : ControllerBase
     
 
     [HttpPost("add-post")]
-    public async Task<IActionResult> AddPost(CreatePostDto dto)
+    public async Task<IActionResult> AddPost([FromForm]CreatePostDto dto)
     {
         var user=User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -85,6 +85,13 @@ public class PostController : ControllerBase
         return Ok();
 
 
+    }
+
+    [HttpGet("view-all-posts")]
+    public async Task<IActionResult> ViewAllPosts()
+    {
+        var posts=await _postService.ViewAllPosts();
+        return Ok(posts);
     }
 
     
