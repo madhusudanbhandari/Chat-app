@@ -13,6 +13,9 @@ public class ChatDbContext : DbContext
     public DbSet<User> Users=>Set<User>();
     public DbSet<Profile> Profiles=>Set<Profile>();
     public DbSet<Message> Messages=>Set<Message>();
+    public DbSet<Posts> Posts=>Set<Posts>();
+    public DbSet<Likes> Likes=>Set<Likes>();
+    public DbSet<Comments> Comments=>Set<Comments>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -38,6 +41,25 @@ public class ChatDbContext : DbContext
             .WithMany(r=>r.ReceivedMessages)
             .HasForeignKey(m=>m.ReceiverId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Likes>()
+            .HasOne(l=>l.posts)
+            .WithMany(p=>p.Likes)
+            .HasForeignKey(l=>l.PostId)
+            .OnDelete(DeleteBehavior.Cascade);
+        
+        modelBuilder.Entity<Comments>()
+            .HasOne(c=>c.Posts)
+            .WithMany(p=>p.Comments)
+            .HasForeignKey(c=>c.PostId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Likes>()
+            .HasOne(l=>l.User)
+            .WithMany()
+            .HasForeignKey(l=>l.LikedBy)
+            .OnDelete(DeleteBehavior.Cascade);
+
 
             
        

@@ -22,6 +22,8 @@ builder.Services.AddScoped<IProfileRepository,ProfileRepository>();
 builder.Services.AddScoped<IProfileService,ProfileService>();
 builder.Services.AddScoped<IMessageRepository,MessageRepository>();
 builder.Services.AddScoped<IMessageService,MessageService>();
+builder.Services.AddScoped<IPostRepository,PostRepository>();
+builder.Services.AddScoped<IPostService,PostService>();
 
 builder.Services.AddHttpClient<IAiChatService,AiChatService>();
 
