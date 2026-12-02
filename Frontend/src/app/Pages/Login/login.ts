@@ -1,9 +1,12 @@
+
 import { Component } from '@angular/core';
+
 import {
   FormBuilder,
   Validators,
   ReactiveFormsModule
 } from '@angular/forms';
+
 import { RouterLink, Router } from '@angular/router';
 import { Auth } from '../../Services/auth';
 
@@ -30,7 +33,7 @@ export class Login {
 
   }
 
-  onSubmit() {
+  onSubmit(): void {
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -40,16 +43,34 @@ export class Login {
     const loginData = this.loginForm.getRawValue();
 
     this.authService.login(loginData).subscribe({
-      next: (response) => {
-        console.log('Login successful:', response);
 
-        alert('Login successful!');
+      next: (response) => {
+
+        console.log('Login successful');
+
+        console.log(
+          'Session saved:',
+          this.authService.isLoggedIn()
+        );
+
+        if (this.authService.isLoggedIn()) {
+          this.router.navigate(['/posts']);
+        } else {
+          console.error('JWT session was not saved.');
+        }
 
       },
+
       error: (error) => {
+
         console.error('Login failed:', error);
-        alert(error.error?.message || 'Invalid email or password');
+
+        alert(
+          error.error?.message || 'Invalid email or password'
+        );
+
       }
+
     });
 
   }

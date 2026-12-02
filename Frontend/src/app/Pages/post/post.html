@@ -1,0 +1,233 @@
+
+<div class="social-layout">
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <span>Socially</span>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="profile-avatar">
+        {{ getInitial() }}
+      </div>
+      <strong>{{ currentUserName }}</strong>
+    </div>
+  </header>
+
+  <div class="main-layout">
+
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+
+      <div class="sidebar-user">
+        <div class="large-avatar">{{ getInitial() }}</div>
+        <div>
+          <strong>Welcome, {{ currentUserName }}!</strong>
+          <span>Your social space</span>
+        </div>
+      </div>
+
+      <nav class="navigation">
+        <a class="nav-item active">⌂ Home</a>
+        <a class="nav-item">✉ Messages</a>
+        <a class="nav-item">♡ Notifications</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button
+          class="logout-button"
+          type="button"
+          (click)="logout()">
+          ↪ Logout
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="feed">
+
+      <!-- Feed Heading -->
+      <div class="feed-heading">
+        <div>
+          <h1>Home Feed</h1>
+          <p>See what's happening in your community.</p>
+        </div>
+
+        <button
+          class="refresh-button"
+          type="button"
+          (click)="loadPosts()"
+          [disabled]="loading">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <!-- Create Post -->
+      <section class="composer">
+
+        <div class="composer-header">
+          <div class="profile-avatar">{{ getInitial() }}</div>
+
+          <div>
+            <strong>{{ currentUserName }}</strong>
+            <p>Share something with your community</p>
+          </div>
+        </div>
+
+        <textarea
+          [(ngModel)]="content"
+          placeholder="What's on your mind?"
+          rows="3">
+        </textarea>
+
+        <div class="composer-image">
+          <input
+            type="text"
+            [(ngModel)]="imageUrl"
+            placeholder="Add an image URL (optional)..."
+          />
+        </div>
+
+        <div class="composer-footer">
+          <button
+            class="publish-button"
+            type="button"
+            (click)="createPost()"
+            [disabled]="!content.trim() || creating">
+            {{ creating ? 'Publishing...' : 'Publish Post' }}
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Posts Heading -->
+      <div class="feed-filter">
+        <h3>Recent Posts</h3>
+        <span>{{ posts.length }} posts</span>
+      </div>
+
+      <!-- Initial Loading -->
+      <div
+        class="state-card"
+        *ngIf="loading && posts.length === 0">
+        <div class="loader"></div>
+        <p>Loading your feed...</p>
+      </div>
+
+      <!-- Error -->
+      <div
+        class="state-card"
+        *ngIf="!loading && errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <!-- Empty Feed -->
+      <div
+        class="state-card"
+        *ngIf="!loading && !errorMessage && posts.length === 0">
+        <h3>No posts yet</h3>
+        <p>Be the first to share something!</p>
+      </div>
+
+      <!-- Post Cards -->
+      <article
+        class="post-card"
+        *ngFor="let post of posts">
+
+        <!-- Post Header -->
+        <div class="post-header">
+          <div class="post-author">
+
+            <div class="author-avatar">
+              {{ (post.userName || 'U').charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="author-details">
+              <strong>
+                {{ post.userName || 'Unknown user' }}
+              </strong>
+              <span>Community post</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Post Content -->
+        <div class="post-content">
+          <p>{{ post.content }}</p>
+        </div>
+
+        <!-- Post Image -->
+        <div
+          class="post-image-container"
+          *ngIf="post.imageUrl">
+
+          <img
+            [src]="post.imageUrl"
+            alt="Post image"
+            class="post-image"
+          />
+
+        </div>
+
+        <!-- Post Statistics -->
+        <div class="post-stats">
+          <span>♥ {{ post.likes?.length || 0 }} likes</span>
+          <span>{{ post.comments?.length || 0 }} comments</span>
+        </div>
+
+        <div class="post-divider"></div>
+
+        <!-- Post Actions -->
+        <div class="post-actions">
+
+          <button
+            class="post-action"
+            type="button"
+            (click)="likePost(post.id)">
+            ♡ Like
+          </button>
+
+          <button
+            class="post-action"
+            type="button">
+            ◯ Comment
+          </button>
+
+        </div>
+
+        <!-- Comments -->
+        <div
+          class="comments-section"
+          *ngIf="post.comments?.length">
+
+          <div
+            class="comment-item"
+            *ngFor="let comment of post.comments">
+
+            <div class="comment-avatar">
+              {{ (comment.user?.name || 'U').charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="comment-bubble">
+              <strong>
+                {{ comment.user?.name || 'Unknown user' }}
+              </strong>
+
+              <p>{{ comment.comment }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </main>
+
+  </div>
+
+</div>

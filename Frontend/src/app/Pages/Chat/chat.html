@@ -1,0 +1,142 @@
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">C</div>
+      <h2>Connect<span>.</span></h2>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar">{{ currentUserId }}</div>
+      <div class="profile-info">
+        <strong>User #{{ currentUserId }}</strong>
+        <span><i></i> Active session</span>
+      </div>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        <span>↪</span>
+      </button>
+    </div>
+
+    <div class="sidebar-label">MESSAGING</div>
+
+    <div class="sidebar-item active">
+      <span>◉</span>
+      <span>Messages</span>
+    </div>
+
+    <div class="sidebar-item">
+      <span>◎</span>
+      <span>Conversations</span>
+    </div>
+
+    <div class="sidebar-footer">
+      <p>Connect Messaging</p>
+      <small>Real-time communication</small>
+    </div>
+
+  </aside>
+
+  <!-- Main Chat -->
+  <main class="chat-main">
+
+    <header class="chat-header">
+      <div class="header-user">
+        <div class="header-avatar">C</div>
+        <div>
+          <h3>Messages</h3>
+          <span>Start a conversation</span>
+        </div>
+      </div>
+
+      <button class="refresh-btn"
+              (click)="loadMessages()"
+              [disabled]="loading">
+        {{ loading ? 'Loading...' : '↻ Refresh' }}
+      </button>
+    </header>
+
+    <!-- Messages -->
+    <section class="messages-container">
+
+      <div class="welcome" *ngIf="messages.length === 0 && !loading">
+        <div class="welcome-icon">✉</div>
+        <h2>Your conversations start here.</h2>
+        <p>Send your first message and connect with someone.</p>
+      </div>
+
+      <div *ngIf="loading && messages.length === 0"
+           class="loading-state">
+        Loading your messages...
+      </div>
+
+      <div class="message-row"
+           *ngFor="let message of messages"
+           [class.mine]="isMyMessage(message)">
+
+        <div class="message-avatar">
+          {{ message.senderId }}
+        </div>
+
+        <div class="message-bubble">
+          <div class="message-meta">
+            <strong>
+              {{ isMyMessage(message) ? 'You' : 'User #' + message.senderId }}
+            </strong>
+          </div>
+
+          <p>{{ message.content }}</p>
+
+          <span class="message-status">
+            {{ message.status === 'sending' ? 'Sending...' : '✓ Sent' }}
+          </span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Composer -->
+    <footer class="composer">
+
+      <div class="receiver-input">
+        <label>TO</label>
+        <input
+          type="number"
+          placeholder="Receiver ID"
+          [(ngModel)]="receiverId"
+          min="1"
+        />
+      </div>
+
+      <div class="composer-input">
+        <textarea
+          placeholder="Write your message..."
+          [(ngModel)]="content"
+          (keydown.enter)="sendMessage(); $event.preventDefault()"
+          rows="1">
+        </textarea>
+
+        <button
+          class="send-btn"
+          (click)="sendMessage()"
+          [disabled]="sending || !content.trim() || !receiverId">
+          <span>{{ sending ? '...' : '➤' }}</span>
+        </button>
+      </div>
+
+      <small class="composer-hint">
+        Press Enter to send your message
+      </small>
+
+    </footer>
+
+  </main>
+
+</div>
