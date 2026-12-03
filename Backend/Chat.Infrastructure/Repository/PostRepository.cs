@@ -25,6 +25,7 @@ public class PostRepository:IPostRepository
         var post=await _context.Posts
                         .Include(p=>p.Likes)
                         .Include(p=>p.Comments)
+                        .Include(p=>p.user)
                         .FirstOrDefaultAsync(p=>p.Id==id);
 
         if(post==null)
@@ -38,6 +39,7 @@ public class PostRepository:IPostRepository
         var posts=await _context.Posts.Where(p=>p.UserId==userId)
                                 .Include(p=>p.Likes)
                                 .Include(p=>p.Comments)
+                                .Include(p=>p.user)
                                 .AsNoTracking()
                                 .ToListAsync();
         return posts;
@@ -47,6 +49,7 @@ public class PostRepository:IPostRepository
     {
         return await _context.Posts
                             .Include(p=>p.Likes)
+                            .Include(p=>p.user)
                             .Include(p=>p.Comments)
                             .ToListAsync();
     } 

@@ -28,17 +28,33 @@ public class MessageService:IMessageService
         
     }
 
+    private static ViewMessageDto MapMessage(Message message)
+    {
+        return new ViewMessageDto
+        {
+            Id = message.Id,
+            SenderId = message.SenderId,
+            SenderName = message.Sender.Name,
+            ReceiverId = message.ReceiverId,
+            ReceiverName = message.Receiver.Name,
+            Content = message.Content
+        };
+    }
+
     public async Task<List<ViewMessageDto>> ReadMessage(int receiverId)
     {
         var messages=await _messageRepository.ReadReceivedMessages(receiverId);
 
-        return messages.Select(message=>new ViewMessageDto
-        {
-            SenderId=message.SenderId,
-            Content=message.Content
-        }).ToList();
+        return messages.Select(MapMessage).ToList();
 
         
+    }
+
+    public async Task<List<ViewMessageDto>> ViewConversation(int myId,int withId)
+    {
+        var conversation=await _messageRepository.GetConversation(myId,withId);
+
+        return conversation.Select(MapMessage).ToList();
     }
 
 

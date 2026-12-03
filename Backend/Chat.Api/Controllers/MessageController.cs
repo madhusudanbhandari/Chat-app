@@ -44,4 +44,21 @@ public class MessageController : ControllerBase
         var message=await _messageService.ReadMessage(userId);
         return Ok(message);
     }
+
+    [HttpGet("view-conversation")]
+    public async Task<IActionResult> ViewConversation(int withId)
+    {
+        var user=User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+        if(!int.TryParse(user,out int myId))
+        {
+            return Unauthorized();
+        }
+
+        var  conversation=await _messageService.ViewConversation(myId,withId);
+
+        return Ok(conversation);
+
+
+    }
 }

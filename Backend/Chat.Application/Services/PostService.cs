@@ -70,6 +70,7 @@ public class PostService:IPostService
             Content=post.Content,
             Comments=post.Comments,
             Likes=post.Likes,
+            UserName=post.user?.Name??"Unknown",
             ImageUrl=post.ImageUrl,
             UserId=post.UserId
         };
@@ -91,6 +92,7 @@ public class PostService:IPostService
             Content=post.Content,
             Comments=post.Comments,
             Likes=post.Likes,
+            UserName=post.user?.Name??"Unknown",
             ImageUrl=post.ImageUrl,
             UserId=post.UserId
         };
@@ -107,6 +109,7 @@ public class PostService:IPostService
             Content=post.Content,
             Comments=post.Comments,
             Likes=post.Likes,
+            UserName = post.user?.Name??"Unknown",
             ImageUrl=post.ImageUrl,
             UserId=post.UserId
         }).ToList();
@@ -150,7 +153,8 @@ public class PostService:IPostService
             Comments=post.Comments,
             Likes=post.Likes,
             ImageUrl=post.ImageUrl,
-            UserId=post.UserId
+            UserId=post.UserId,
+            UserName=post.user?.Name??"unknonw"
         }).ToList();
     }
 }
