@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "Qv0ptLanmxY=",
+  "dgSpecHash": "J8y7WcLomtk=",
   "success": true,
   "projectFilePath": "/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/Chat.Api.csproj",
   "expectedPackageFiles": [
@@ -10,6 +10,7 @@
     "/Users/madhusudanbhandari/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/10.0.0/microsoft.aspnetcore.authentication.jwtbearer.10.0.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.aspnetcore.openapi/10.0.12/microsoft.aspnetcore.openapi.10.0.12.nupkg.sha512",
+    "/Users/madhusudanbhandari/.nuget/packages/microsoft.aspnetcore.signalr/1.2.14/microsoft.aspnetcore.signalr.1.2.14.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.build/17.7.2/microsoft.build.17.7.2.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.build.framework/17.14.28/microsoft.build.framework.17.14.28.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/microsoft.build.tasks.core/17.14.28/microsoft.build.tasks.core.17.14.28.nupkg.sha512",
@@ -65,6 +66,18 @@
     "/Users/madhusudanbhandari/.nuget/packages/system.windows.extensions/9.0.0/system.windows.extensions.9.0.0.nupkg.sha512"
   ],
   "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.AspNetCore.SignalR will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.",
+      "projectPath": "/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/Chat.Api.csproj",
+      "warningLevel": 1,
+      "filePath": "/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/Chat.Api.csproj",
+      "libraryId": "Microsoft.AspNetCore.SignalR",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    },
     {
       "code": "NU1902",
       "level": "Warning",
