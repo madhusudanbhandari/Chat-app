@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using Chat.Infrastructure.Services;
 using Chat.Api.ChatHub;
+using Chat.Application.Mapping;
 
 var builder=WebApplication.CreateBuilder(args);
 
@@ -26,6 +27,8 @@ builder.Services.AddScoped<IMessageRepository,MessageRepository>();
 builder.Services.AddScoped<IMessageService,MessageService>();
 builder.Services.AddScoped<IPostRepository,PostRepository>();
 builder.Services.AddScoped<IPostService,PostService>();
+builder.Services.AddScoped<IFolderRepository,FolderRepository>();
+builder.Services.AddScoped<IFolderService,FolderService>();
 
 builder.Services.AddScoped<IImageStorageService,CloudinaryImageStorageService>();
 
@@ -33,6 +36,8 @@ builder.Services.AddHttpClient<IAiChatService,AiChatService>();
 
 builder.Services.AddSignalR();
 
+
+builder.Services.AddAutoMapper(cfg=>{} ,typeof(MappingProfile).Assembly);
 
 var jwtSettings = builder.Configuration
     .GetSection("Jwt")

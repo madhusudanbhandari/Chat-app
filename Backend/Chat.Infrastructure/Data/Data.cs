@@ -11,11 +11,13 @@ public class ChatDbContext : DbContext
     }
 
     public DbSet<User> Users=>Set<User>();
-    public DbSet<Profile> Profiles=>Set<Profile>();
+    public DbSet<UserProfile> Profiles=>Set<UserProfile>();
     public DbSet<Message> Messages=>Set<Message>();
     public DbSet<Posts> Posts=>Set<Posts>();
     public DbSet<Likes> Likes=>Set<Likes>();
     public DbSet<Comments> Comments=>Set<Comments>();
+    public DbSet<Files> Files=>Set<Files>();
+    public DbSet<Folder> Folders=>Set<Folder>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -27,7 +29,7 @@ public class ChatDbContext : DbContext
         modelBuilder.Entity<User>()
             .HasOne(u=>u.Profile)
             .WithOne(p=>p.User)
-            .HasForeignKey<Profile>(p=>p.UserId)
+            .HasForeignKey<UserProfile>(p=>p.UserId)
             .OnDelete(DeleteBehavior.Cascade);
 
         modelBuilder.Entity<Message>()
@@ -60,8 +62,13 @@ public class ChatDbContext : DbContext
             .HasForeignKey(l=>l.LikedBy)
             .OnDelete(DeleteBehavior.Cascade);
 
-
-            
+        modelBuilder.Entity<Files>()
+            .HasOne(f=>f.Folder)
+            .WithMany(fo=>fo.Files)
+            .HasForeignKey(f=>f.FolderId)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
+           
        
 
 

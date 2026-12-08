@@ -5,7 +5,7 @@ namespace Chat.Application.Interface;
 
 public interface IProfileRepository
 {
-    public Task AddProfile(Profile profile);
-    public Task<Profile?> GetProfileById(int id);
+    public Task AddProfile(UserProfile profile);
+    public Task<UserProfile?> GetProfileById(int id);
     public Task SaveChangesAsync();
 }

@@ -27,7 +27,7 @@ public class ProfileService : IProfileService
         if(user.Id!=userId)
             throw new Exception("You cannot set the profile of other user");
         
-        var profile=new Profile
+        var profile=new UserProfile
         {
             FullName=dto.FullName,
             Email=dto.Email,

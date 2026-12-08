@@ -15,13 +15,13 @@ public class ProfileRepository:IProfileRepository
     {
         _context=context;
     }
-    public async Task AddProfile(Profile profile)
+    public async Task AddProfile(UserProfile profile)
     {
         await _context.Profiles.AddAsync(profile);
         
     }
 
-    public async Task<Profile?> GetProfileById(int id)
+    public async Task<UserProfile?> GetProfileById(int id)
     {
     return  await _context.Profiles.FirstOrDefaultAsync(p=>p.UserId==id);
 

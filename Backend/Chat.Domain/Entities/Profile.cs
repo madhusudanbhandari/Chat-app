@@ -1,6 +1,6 @@
 namespace Chat.Domain.Entities;
 
-public class Profile
+public class UserProfile
 {
     public int Id{get;set;}
     public string FullName{get;set;}=string.Empty;

@@ -6,7 +6,7 @@ public class User
     public string Name{get;set;}=string.Empty;
     public string Email{get;set;}=string.Empty;
     public string Password{get;set;}=string.Empty;
-    public Profile? Profile{get;set;}
+    public UserProfile? Profile{get;set;}
     public ICollection<Message> SentMessages {get;set;}=new List<Message>();
     public ICollection<Message> ReceivedMessages {get;set;}=new List<Message>();
 
