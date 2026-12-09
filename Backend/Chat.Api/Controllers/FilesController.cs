@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Chat.Application.Dtos;
 using Chat.Application.DTOs;
 using Chat.Application.Interface;
 using Microsoft.AspNetCore.Authorization;
@@ -56,15 +57,15 @@ public class FilesController : ControllerBase
         return Ok(result);
     }
 
-    [HttpGet]
-    public async Task<ActionResult<List<FileDto>>> GetAllFiles()
-    {
-        var ownerId = GetCurrentUserId();
+    // [HttpGet]
+    // public async Task<ActionResult<List<FileDto>>> GetAllFiles()
+    // {
+    //     var ownerId = GetCurrentUserId();
 
-        var files = await _fileService.GetAllFilesAsync(ownerId);
+    //     var files = await _fileService.GetAllFilesAsync(ownerId);
 
-        return Ok(files);
-    }
+    //     return Ok(files);
+    // }
 
     [HttpGet("{id:int}")]
     public async Task<ActionResult<FileDto>> GetFile(int id)
@@ -157,5 +158,17 @@ public class FilesController : ControllerBase
             id, ownerId, cancellationToken);
 
         return NoContent();
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<PagedResultDto<FileDto>>> GetPagedFiles([FromQuery]FileQueryDto query)
+    {
+        var ownerId = GetCurrentUserId();
+
+        var result = await _fileService.GetPagedFilesAsync(
+            ownerId,
+            query);
+
+        return Ok(result);
     }
 }

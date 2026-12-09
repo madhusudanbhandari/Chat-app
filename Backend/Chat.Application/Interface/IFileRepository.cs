@@ -1,4 +1,5 @@
-
+using Chat.Application.Dtos;
+using Chat.Application.DTOs;
 using Chat.Domain.Entities;
 
 namespace Chat.Application.Interface;
@@ -16,4 +17,7 @@ public interface IFileRepository
     void Delete(Files file);
 
     Task SaveChangesAsync();
+
+    Task<(List<Files> Items, int TotalCount)> GetPagedFilesAsync(int ownerId,FileQueryDto queryDto);
+
 }

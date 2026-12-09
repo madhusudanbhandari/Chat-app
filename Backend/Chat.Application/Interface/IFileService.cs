@@ -1,4 +1,5 @@
 
+using Chat.Application.Dtos;
 using Chat.Application.DTOs;
 
 namespace Chat.Application.Interface;
@@ -42,5 +43,7 @@ public interface IFileService
         int id,
         int ownerId,
         CancellationToken cancellationToken = default);
+
+    Task<PagedResultDto<FileDto>> GetPagedFilesAsync(int ownerId, FileQueryDto dto);
 
 }

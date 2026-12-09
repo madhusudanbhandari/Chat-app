@@ -1,4 +1,5 @@
 
+using Chat.Application.Dtos;
 using Chat.Application.DTOs;
 using Chat.Application.Interface;
 using Chat.Domain.Entities;
@@ -246,4 +247,41 @@ private static FileDto MapToDto(Files file)
         FolderId = file.FolderId
     };
 }
+
+    public async Task<PagedResultDto<FileDto>> GetPagedFilesAsync(int ownerId, FileQueryDto query)
+    {
+     if (query.PageNo < 1)
+        query.PageNo = 1;
+
+    if (query.PageSize < 1)
+        query.PageSize = 20;
+
+    if (query.PageSize > 100)
+        query.PageSize = 100;
+
+    if (query.FromDate.HasValue &&
+        query.ToDate.HasValue &&
+        query.FromDate > query.ToDate)
+    {
+        throw new ArgumentException(
+            "FromDate cannot be later than ToDate.");
+    }
+
+    var (files, totalCount) =
+        await _fileRepository.GetPagedFilesAsync(ownerId, query);
+
+    var totalPages = (int)Math.Ceiling(
+        totalCount / (double)query.PageSize);
+
+    return new PagedResultDto<FileDto>
+    {
+        Items = files.Select(MapToDto).ToList(),
+        Page = query.PageNo,
+        PageSize = query.PageSize,
+        TotalCount = totalCount,
+        TotalPages = totalPages
+    };
+
+
+    }
 }

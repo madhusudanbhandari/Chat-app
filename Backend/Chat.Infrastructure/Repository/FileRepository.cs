@@ -1,3 +1,4 @@
+using Chat.Application.Dtos;
 using Chat.Application.Interface;
 using Chat.Domain.Entities;
 using Chat.Infrastructure.Data;
@@ -56,5 +57,78 @@ public class FileRepository : IFileRepository
         await _context.SaveChangesAsync();
     }
 
+
+    
+public async Task<(List<Files> Items, int TotalCount)>  GetPagedFilesAsync(
+    int ownerId,
+    FileQueryDto query)
+{
+    var filesQuery = _context.Files
+        .AsNoTracking()
+        .Where(f => f.OwnerId == ownerId);
+
+    if (!string.IsNullOrWhiteSpace(query.Search))
+    {
+        var search = query.Search.Trim();
+
+        filesQuery = filesQuery.Where(f =>
+            EF.Functions.ILike(f.FileName, $"%{search}%"));
+    }
+
+    if (!string.IsNullOrWhiteSpace(query.Extension))
+    {
+        var extension = query.Extension.Trim().TrimStart('.');
+
+        filesQuery = filesQuery.Where(f =>
+            f.FileName.EndsWith("." + extension));
+    }
+
+    if (query.FolderId.HasValue)
+    {
+        filesQuery = filesQuery.Where(f =>
+            f.FolderId == query.FolderId.Value);
+    }
+
+    if (query.FromDate.HasValue)
+    {
+        filesQuery = filesQuery.Where(f =>
+            f.UploadedAt >= query.FromDate.Value);
+    }
+
+    if (query.ToDate.HasValue)
+    {
+        filesQuery = filesQuery.Where(f =>
+            f.UploadedAt <= query.ToDate.Value);
+    }
+
+    var totalCount = await filesQuery.CountAsync();
+
+IOrderedQueryable<Files> orderedQuery =
+    query.SortBy.ToLowerInvariant() switch
+    {
+        "filename" => query.SortOrder.ToLowerInvariant() == "asc"
+            ? filesQuery.OrderBy(f => f.FileName)
+            : filesQuery.OrderByDescending(f => f.FileName),
+
+        "size" => query.SortOrder.ToLowerInvariant() == "asc"
+            ? filesQuery.OrderBy(f => f.Size)
+            : filesQuery.OrderByDescending(f => f.Size),
+
+        "uploadedat" => query.SortOrder.ToLowerInvariant() == "asc"
+            ? filesQuery.OrderBy(f => f.UploadedAt)
+            : filesQuery.OrderByDescending(f => f.UploadedAt),
+
+        _ => filesQuery.OrderByDescending(f => f.UploadedAt)
+    };
+
+orderedQuery = orderedQuery.ThenBy(f => f.Id);
+
+var items = await orderedQuery
+    .Skip((query.PageNo - 1) * query.PageSize)
+    .Take(query.PageSize)
+    .ToListAsync();
+
+return (items, totalCount);
+}
 
 }
