@@ -32,9 +32,9 @@ public class FolderService : IFolderService
         
     }
 
-    public async Task<ViewFolderDto?> ViewFolder(int id)
+    public async Task<ViewFolderDto?> ViewFolder(int id, int ownerId)
     {
-        var folder=await _folderRepository.ViewFolderById(id);
+        var folder=await _folderRepository.ViewFolderById(id, ownerId);
 
         if(folder==null)    
             throw new Exception("Cannot find the folder");
@@ -51,7 +51,7 @@ public class FolderService : IFolderService
 
     public async Task<ViewFolderDto?> UpdateFolder(int userId,int id,UpdateFolderDto dto)
     {
-        var folder=await _folderRepository.ViewFolderById(id);
+        var folder=await _folderRepository.ViewFolderById(id, userId);
 
         if(folder==null)
             throw new Exception("cannot find the folder");
@@ -73,7 +73,7 @@ public class FolderService : IFolderService
 
     public async Task<string?> DeleteFolder(int userId,int folderId)
     {
-        var folder=await _folderRepository.ViewFolderById(folderId);
+        var folder=await _folderRepository.ViewFolderById(folderId, userId);
 
         if(folder==null)
             throw new Exception("cannot find the folder");

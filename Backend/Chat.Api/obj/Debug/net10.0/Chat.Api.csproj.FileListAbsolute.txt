@@ -205,3 +205,7 @@
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/AutoMapper.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/System.Security.Cryptography.Pkcs.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/CommunityToolkit.HighPerformance.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Minio.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/System.IO.Hashing.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/System.Reactive.dll

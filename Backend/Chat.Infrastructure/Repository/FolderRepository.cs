@@ -18,11 +18,11 @@ public class FolderRepository : IFolderRepository
         await _chatDbContext.Folders.AddAsync(folder);
     }
 
-    public async Task<Folder?> ViewFolderById(int id)
+    public async Task<Folder?> ViewFolderById(int id,int ownerId)
     {
        return await _chatDbContext.Folders
                                     .AsNoTracking()
-                                    .FirstOrDefaultAsync(f=>f.Id==id);
+                                    .FirstOrDefaultAsync(f=>f.Id==id && f.OwnerId==ownerId);
     } 
 
     public async Task<List<Folder>> ViewAllFoldersByUserId(int userId)

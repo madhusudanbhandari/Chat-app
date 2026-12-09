@@ -37,7 +37,12 @@ public class FolderController : ControllerBase
     [HttpGet("view-folder")]
     public async Task<IActionResult> ViewFolder(int id)
     {
-        var folder=await _folderService.ViewFolder(id);
+        var user=User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        if(!int.TryParse(user,out int userId))
+            return Unauthorized();
+
+        var folder=await _folderService.ViewFolder(id,userId);
 
         return Ok(folder);
     }

@@ -11,8 +11,45 @@ using Microsoft.OpenApi;
 using Chat.Infrastructure.Services;
 using Chat.Api.ChatHub;
 using Chat.Application.Mapping;
+using Chat.Infrastructure.Storage;
+using Minio;
+
 
 var builder=WebApplication.CreateBuilder(args);
+
+
+
+var minioSettings=builder.Configuration.GetSection("MinIO")
+                                        .Get<MinioSettings>()
+                                            ?? throw new InvalidOperationException("MinIo configuration is missing");
+
+if(string.IsNullOrWhiteSpace(minioSettings.AccessKey)||
+    string.IsNullOrWhiteSpace(minioSettings.Endpoint)||
+    string.IsNullOrWhiteSpace(minioSettings.BucketName)||
+    string.IsNullOrWhiteSpace(minioSettings.SecretKey)){
+    
+    throw new InvalidOperationException("MinIo configuration contains missing value");
+}
+
+builder.Services.AddSingleton(minioSettings);
+
+builder.Services.AddSingleton<IMinioClient>(_ =>
+{
+    return new MinioClient()
+        .WithEndpoint(minioSettings.Endpoint)
+        .WithCredentials(
+            minioSettings.AccessKey,
+            minioSettings.SecretKey
+        )
+        .WithSSL(minioSettings.UseSSL)
+        .Build();
+});
+
+builder.Services.AddScoped<IFileStorageService,MinioFileStorageService>();
+
+
+
+
 
 builder.Services.AddDbContext<ChatDbContext>(Options =>
 {
@@ -29,6 +66,8 @@ builder.Services.AddScoped<IPostRepository,PostRepository>();
 builder.Services.AddScoped<IPostService,PostService>();
 builder.Services.AddScoped<IFolderRepository,FolderRepository>();
 builder.Services.AddScoped<IFolderService,FolderService>();
+builder.Services.AddScoped<IFileRepository,FileRepository>();
+builder.Services.AddScoped<IFileService,FileService>();
 
 builder.Services.AddScoped<IImageStorageService,CloudinaryImageStorageService>();
 
