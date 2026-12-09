@@ -118,4 +118,132 @@ public class FileService : IFileService
             FolderId = file.FolderId
         };
     }
+
+    public async Task<List<FileDto>> GetAllFilesAsync(int ownerId)
+{
+    var files = await _fileRepository.GetAllByOwnerAsync(ownerId);
+
+    return files.Select(MapToDto).ToList();
+}
+
+public async Task<FileDto?> GetFileByIdAsync(int id, int ownerId)
+{
+    var file = await _fileRepository.GetByIdAsync(id, ownerId);
+
+    return file == null ? null : MapToDto(file);
+}
+
+public async Task<List<FileDto>> GetFilesByFolderAsync(
+    int folderId,
+    int ownerId)
+{
+    var folder = await _folderRepository.ViewFolderById(
+        folderId, ownerId);
+
+    if (folder == null)
+        throw new KeyNotFoundException("Folder not found.");
+
+    var files = await _fileRepository.GetByFolderAsync(
+        folderId, ownerId);
+
+    return files.Select(MapToDto).ToList();
+}
+
+public async Task DownloadFileAsync(
+    int id,
+    int ownerId,
+    Stream destination,
+    CancellationToken cancellationToken = default)
+{
+    var file = await _fileRepository.GetByIdAsync(id, ownerId);
+
+    if (file == null)
+        throw new KeyNotFoundException("File not found.");
+
+    await _fileStorage.DownloadAsync(
+        file.StorageKey,
+        destination,
+        cancellationToken);
+}
+
+public async Task RenameFileAsync(
+    int id,
+    int ownerId,
+    string newFileName)
+{
+    if (string.IsNullOrWhiteSpace(newFileName))
+        throw new ArgumentException("File name is required.");
+
+    newFileName = Path.GetFileName(newFileName.Trim());
+
+    if (string.IsNullOrWhiteSpace(newFileName))
+        throw new ArgumentException("Invalid file name.");
+
+    var file = await _fileRepository.GetByIdAsync(id, ownerId);
+
+    if (file == null)
+        throw new KeyNotFoundException("File not found.");
+
+    file.FileName = newFileName;
+
+    await _fileRepository.SaveChangesAsync();
+}
+
+public async Task MoveFileAsync(
+    int id,
+    int ownerId,
+    int? folderId)
+{
+    var file = await _fileRepository.GetByIdAsync(id, ownerId);
+
+    if (file == null)
+        throw new KeyNotFoundException("File not found.");
+
+    if (folderId.HasValue)
+    {
+        var folder = await _folderRepository.ViewFolderById(
+            folderId.Value, ownerId);
+
+        if (folder == null)
+            throw new KeyNotFoundException(
+                "Destination folder not found.");
+    }
+
+    file.FolderId = folderId;
+
+    await _fileRepository.SaveChangesAsync();
+}
+
+public async Task DeleteFileAsync(
+    int id,
+    int ownerId,
+    CancellationToken cancellationToken = default)
+{
+    var file = await _fileRepository.GetByIdAsync(id, ownerId);
+
+    if (file == null)
+        throw new KeyNotFoundException("File not found.");
+
+    await _fileStorage.DeleteAsync(
+        file.StorageKey,
+        cancellationToken);
+
+    _fileRepository.Delete(file);
+
+    await _fileRepository.SaveChangesAsync();
+}
+
+private static FileDto MapToDto(Files file)
+{
+    return new FileDto
+    {
+        Id = file.Id,
+        FileName = file.FileName,
+        Size = file.Size,
+        ContentType = file.ContentType,
+        UploadedAt = file.UploadedAt,
+        OwnerId = file.OwnerId,
+        FolderId = file.FolderId
+    };
+}
 }
