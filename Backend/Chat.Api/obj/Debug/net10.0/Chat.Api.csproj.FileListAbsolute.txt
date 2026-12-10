@@ -209,3 +209,9 @@
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Minio.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/System.IO.Hashing.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/System.Reactive.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Microsoft.Extensions.Caching.Abstractions.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Microsoft.Extensions.Caching.StackExchangeRedis.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Microsoft.Extensions.Options.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Microsoft.Extensions.Primitives.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Pipelines.Sockets.Unofficial.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/StackExchange.Redis.dll

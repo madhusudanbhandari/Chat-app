@@ -69,6 +69,8 @@ builder.Services.AddScoped<IFolderService,FolderService>();
 builder.Services.AddScoped<IFileRepository,FileRepository>();
 builder.Services.AddScoped<IFileService,FileService>();
 
+builder.Services.AddScoped<ICacheService, CacheService>();
+
 builder.Services.AddScoped<IImageStorageService,CloudinaryImageStorageService>();
 
 builder.Services.AddHttpClient<IAiChatService,AiChatService>();
@@ -174,6 +176,14 @@ builder.Services.AddCors(options =>
 
 builder.Services.AddControllers();
 
+
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+    options.Configuration
+        =builder.Configuration.GetConnectionString("Redis");
+
+    options.InstanceName="ChatApp";
+});
 
 var app=builder.Build();
 

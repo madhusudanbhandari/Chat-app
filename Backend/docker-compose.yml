@@ -28,6 +28,18 @@ services:
 
     volumes:
       - minio_data:/data
+    
+  redis:
+      image: redis:7-alpine  #lightweight redis 7 image
+      container_name: redis-cache
+      restart: unless-stopped
+      ports:
+      - "127.0.0.1:6379:6379" #default redis port
+      command: redis-server --appendonly yes ##enables redis AOF presistence
+      volumes:
+      - redis_data:/data ##persists the redis data across the containers recreation
+      
 
 volumes:
   minio_data:
+  redis_data:

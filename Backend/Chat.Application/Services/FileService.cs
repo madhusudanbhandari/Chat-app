@@ -1,4 +1,5 @@
 
+using System.Security.Principal;
 using Chat.Application.Dtos;
 using Chat.Application.DTOs;
 using Chat.Application.Interface;
@@ -13,17 +14,20 @@ public class FileService : IFileService
     private readonly IFolderRepository _folderRepository;
     private readonly IFileStorageService _fileStorage;
     private readonly ILogger<FileService> _logger;
+    private readonly ICacheService _cacheService;
 
     public FileService(
         IFileRepository fileRepository,
         IFolderRepository folderRepository,
         IFileStorageService fileStorage,
-        ILogger<FileService> logger)
+        ILogger<FileService> logger,
+        ICacheService cacheService)
     {
         _fileRepository = fileRepository;
         _folderRepository = folderRepository;
         _fileStorage = fileStorage;
         _logger = logger;
+        _cacheService=cacheService;
     }
 
     public async Task<FileDto> UploadFileAsync(
@@ -120,7 +124,13 @@ public class FileService : IFileService
         };
     }
 
-    public async Task<List<FileDto>> GetAllFilesAsync(int ownerId)
+    private static string GetFileCacheKey(int ownerId, int fileId)
+    {
+        return $"File:{ownerId}:{fileId}";
+
+    }
+
+public async Task<List<FileDto>> GetAllFilesAsync(int ownerId)
 {
     var files = await _fileRepository.GetAllByOwnerAsync(ownerId);
 
@@ -129,9 +139,34 @@ public class FileService : IFileService
 
 public async Task<FileDto?> GetFileByIdAsync(int id, int ownerId)
 {
+    var cacheKey=GetFileCacheKey(ownerId,id);
+
+    var cachedFile=await _cacheService.GetAsync<FileDto>(cacheKey);
+
+    if (cachedFile != null)
+    {
+        _logger.LogInformation(
+            "File {FileId} retrieved from Redis cache",
+            id);
+
+        return cachedFile;
+    }
+
     var file = await _fileRepository.GetByIdAsync(id, ownerId);
 
-    return file == null ? null : MapToDto(file);
+    if (file==null)
+        return null;
+
+    var fileDto=MapToDto(file);
+
+    await _cacheService.SetAsync(cacheKey,fileDto,TimeSpan.FromMinutes(5));
+
+    _logger.LogInformation(
+       "File {FileId} retrieved from PostgreSQL and cached",
+        id);
+
+    return fileDto;
+
 }
 
 public async Task<List<FileDto>> GetFilesByFolderAsync(
@@ -188,6 +223,9 @@ public async Task RenameFileAsync(
     file.FileName = newFileName;
 
     await _fileRepository.SaveChangesAsync();
+
+    await _cacheService.RemoveAsync(
+    GetFileCacheKey(ownerId, id));
 }
 
 public async Task MoveFileAsync(
@@ -213,6 +251,9 @@ public async Task MoveFileAsync(
     file.FolderId = folderId;
 
     await _fileRepository.SaveChangesAsync();
+
+    await _cacheService.RemoveAsync(
+    GetFileCacheKey(ownerId, id));
 }
 
 public async Task DeleteFileAsync(
@@ -232,6 +273,8 @@ public async Task DeleteFileAsync(
     _fileRepository.Delete(file);
 
     await _fileRepository.SaveChangesAsync();
+    await _cacheService.RemoveAsync(
+    GetFileCacheKey(ownerId, id));
 }
 
 private static FileDto MapToDto(Files file)
@@ -248,7 +291,7 @@ private static FileDto MapToDto(Files file)
     };
 }
 
-    public async Task<PagedResultDto<FileDto>> GetPagedFilesAsync(int ownerId, FileQueryDto query)
+public async Task<PagedResultDto<FileDto>> GetPagedFilesAsync(int ownerId, FileQueryDto query)
     {
      if (query.PageNo < 1)
         query.PageNo = 1;
