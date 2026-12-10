@@ -13,6 +13,10 @@ using Chat.Api.ChatHub;
 using Chat.Application.Mapping;
 using Chat.Infrastructure.Storage;
 using Minio;
+using Chat.Infrastructure;
+using Chat.Infrastructure.Messaging;
+using Microsoft.Extensions.DependencyInjection;
+using Chat.Application.Events;
 
 
 var builder=WebApplication.CreateBuilder(args);
@@ -77,6 +81,7 @@ builder.Services.AddHttpClient<IAiChatService,AiChatService>();
 
 builder.Services.AddSignalR();
 
+builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services.AddAutoMapper(cfg=>{} ,typeof(MappingProfile).Assembly);
 
@@ -200,6 +205,37 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.MapHub<ChatHub>("/chathub");
+
+var rabbitConnection=app.Services.GetRequiredService<IRabbitMQConnection>();
+var isConnected=await rabbitConnection.IsConnectedAsync();
+
+Console.WriteLine($"RabbitMQConnected : {isConnected}");
+
+
+app.MapPost("/test-rabbitmq", async (
+    IMessagePublisher publisher,
+    CancellationToken cancellationToken) =>
+{
+    var fileEvent = new FileUploadedEvent
+    {
+        FileId = 101,
+        FileName = "document.pdf",
+        StorageKey = "uploads/document.pdf",
+        UploadedBy = 1
+    };
+
+    await publisher.PublicAsync(
+        fileEvent,
+        "file.uploaded",
+        cancellationToken
+    );
+
+    return Results.Ok(new
+    {
+        Message = "FileUploaded event published successfully",
+        fileEvent.EventId
+    });
+});
 
 
 app.Run();

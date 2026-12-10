@@ -215,3 +215,4 @@
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Microsoft.Extensions.Primitives.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/Pipelines.Sockets.Unofficial.dll
 /Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/StackExchange.Redis.dll
+/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/bin/Debug/net10.0/RabbitMQ.Client.dll

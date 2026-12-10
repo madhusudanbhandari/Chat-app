@@ -38,8 +38,31 @@ services:
       command: redis-server --appendonly yes ##enables redis AOF presistence
       volumes:
       - redis_data:/data ##persists the redis data across the containers recreation
+  
+  rabbitmq:
+       image: rabbitmq:4-management-alpine
+       container_name: droply-rabbitmq
+       restart: unless-stopped
+
+       ports:
+       - "127.0.0.1:5672:5672"
+       - "127.0.0.1:15672:15672"
+
+       environment:
+        RABBITMQ_DEFAULT_USER: droplyadmin
+        RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
       
+       volumes:
+        - rabbitmq_data:/var/lib/rabbitmq
+      
+       healthcheck:
+          test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+          interval: 10s
+          timeout: 5s
+          retries: 5
+
 
 volumes:
   minio_data:
   redis_data:
+  rabbitmq_data:

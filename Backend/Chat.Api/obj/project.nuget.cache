@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "f5zFk4COfHA=",
+  "dgSpecHash": "j9IPd0O9mIw=",
   "success": true,
   "projectFilePath": "/Users/madhusudanbhandari/Desktop/chat/Chat-app/Backend/Chat.Api/Chat.Api.csproj",
   "expectedPackageFiles": [
@@ -49,6 +49,7 @@
     "/Users/madhusudanbhandari/.nuget/packages/npgsql/11.0.0/npgsql.11.0.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/npgsql.entityframeworkcore.postgresql/10.0.0/npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/pipelines.sockets.unofficial/2.2.8/pipelines.sockets.unofficial.2.2.8.nupkg.sha512",
+    "/Users/madhusudanbhandari/.nuget/packages/rabbitmq.client/7.3.0/rabbitmq.client.7.3.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/stackexchange.redis/2.7.27/stackexchange.redis.2.7.27.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/superpower/3.0.0/superpower.3.0.0.nupkg.sha512",
     "/Users/madhusudanbhandari/.nuget/packages/swashbuckle.aspnetcore/10.0.0/swashbuckle.aspnetcore.10.0.0.nupkg.sha512",

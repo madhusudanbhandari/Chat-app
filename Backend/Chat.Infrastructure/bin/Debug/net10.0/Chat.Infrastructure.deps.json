@@ -17,6 +17,7 @@
           "Microsoft.Extensions.Caching.Abstractions": "11.0.1",
           "Minio": "7.0.0",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.0",
+          "RabbitMQ.Client": "7.3.0",
           "System.Security.Cryptography.Xml": "10.0.13"
         },
         "runtime": {
@@ -626,6 +627,14 @@
           }
         }
       },
+      "RabbitMQ.Client/7.3.0": {
+        "runtime": {
+          "lib/net8.0/RabbitMQ.Client.dll": {
+            "assemblyVersion": "7.0.0.0",
+            "fileVersion": "7.3.0.0"
+          }
+        }
+      },
       "System.CodeDom/9.0.0": {
         "runtime": {
           "lib/net9.0/System.CodeDom.dll": {
@@ -1101,6 +1110,13 @@
       "sha512": "sha512-E2+uSWxSB8LdsUVwPaqRWOcGOP92biry2JEwc0KJMdLJF+aZdczeIdEXVwEyv4nSVMQJH0o8tLhyAMiR6VF0lw==",
       "path": "npgsql.entityframeworkcore.postgresql/10.0.0",
       "hashPath": "npgsql.entityframeworkcore.postgresql.10.0.0.nupkg.sha512"
+    },
+    "RabbitMQ.Client/7.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6bAg8jxUdOw6exxmaOIpE9QiNr8+rUAaJZrAezxf3RaRJ+YnHgOh7pqqsMaTNHPL7wj8FSNAOtzGoWxSHuqsqw==",
+      "path": "rabbitmq.client/7.3.0",
+      "hashPath": "rabbitmq.client.7.3.0.nupkg.sha512"
     },
     "System.CodeDom/9.0.0": {
       "type": "package",
