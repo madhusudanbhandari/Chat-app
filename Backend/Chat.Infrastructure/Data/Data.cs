@@ -18,6 +18,7 @@ public class ChatDbContext : DbContext
     public DbSet<Comments> Comments=>Set<Comments>();
     public DbSet<Files> Files=>Set<Files>();
     public DbSet<Folder> Folders=>Set<Folder>();
+    public DbSet<Notifications> Notifications=>Set<Notifications>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -68,6 +69,19 @@ public class ChatDbContext : DbContext
             .HasForeignKey(f=>f.FolderId)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notifications>()
+            .HasOne(n=>n.Receiver)
+            .WithMany()
+            .HasForeignKey(n=>n.ReceiverId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Notifications>()
+            .HasOne(n=>n.Sender)
+            .WithMany()
+            .HasForeignKey(n=>n.SenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+            
            
        
 

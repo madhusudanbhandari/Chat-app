@@ -9,5 +9,6 @@ public class User
     public UserProfile? Profile{get;set;}
     public ICollection<Message> SentMessages {get;set;}=new List<Message>();
     public ICollection<Message> ReceivedMessages {get;set;}=new List<Message>();
+    public ICollection<Notifications> Notifications{get;set;}=new List<Notifications>();
 
 }

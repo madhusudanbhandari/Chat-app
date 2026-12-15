@@ -72,6 +72,8 @@ builder.Services.AddScoped<IFolderRepository,FolderRepository>();
 builder.Services.AddScoped<IFolderService,FolderService>();
 builder.Services.AddScoped<IFileRepository,FileRepository>();
 builder.Services.AddScoped<IFileService,FileService>();
+builder.Services.AddScoped<INotificationRepository,NotificationRepository>();
+builder.Services.AddScoped<INotificationService,NotificationService>();
 
 builder.Services.AddScoped<ICacheService, CacheService>();
 

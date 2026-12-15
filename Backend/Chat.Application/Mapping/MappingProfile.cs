@@ -9,6 +9,7 @@ public class MappingProfile: Profile
     public MappingProfile()
     {
         CreateMap<Folder,ViewFolderDto>();
+        CreateMap<Notifications, ViewNotificationDto>();
 
         
     }
