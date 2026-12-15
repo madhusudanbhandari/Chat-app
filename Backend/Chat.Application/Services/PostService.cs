@@ -9,11 +9,13 @@ public class PostService:IPostService
 {
     private readonly IPostRepository _repository;
     private readonly IImageStorageService _imageStorage;
+    private readonly INotificationRepository _notificationRepository;
 
-    public PostService(IPostRepository postRepository,IImageStorageService imageStorage)
+    public PostService(IPostRepository postRepository,IImageStorageService imageStorage,INotificationRepository notificationRepository)
     {
         _repository=postRepository;
         _imageStorage=imageStorage;
+        _notificationRepository=notificationRepository;
     }
 
     public async Task<ViewPostDto> CreatePost(int userId,CreatePostDto dto)
@@ -117,6 +119,9 @@ public class PostService:IPostService
 
     public async Task LikePost(int userId,int postId)
     {
+
+        var post=await _repository.GetPostById(postId);
+
         var like=new Likes
         {
             LikedBy=userId,
@@ -125,10 +130,32 @@ public class PostService:IPostService
 
         await _repository.AddLike(like);
         await _repository.SaveChangesAsync();
+
+        if (post == null)
+        {
+            throw new Exception("Cannot find the post");
+        }
+
+        if(post.UserId==userId)
+            return;
+
+        var notification= new Notifications
+        {
+            Title="New Like",
+            Description=$"{userId} liked your post",
+            At=DateTime.UtcNow,
+            SenderId=userId,
+            ReceiverId=post.UserId
+        };
+
+        await _notificationRepository.AddNotification(notification);
+        await _notificationRepository.SaveChangesAsync();
     }
 
     public async Task CommentOnPost(int commentorId,int postId,AddComment dto)
     {
+        var post=await _repository.GetPostById(postId);
+
         var comment=new Comments
         {
             PostId=postId,
@@ -138,6 +165,24 @@ public class PostService:IPostService
 
         await _repository.AddComment(comment);
         await _repository.SaveChangesAsync();
+
+
+        if (post == null)
+        {
+            throw new Exception("Cannot find the post");
+        }
+
+        var notification= new Notifications
+        {
+            Title="New Comment",
+            Description=$"{commentorId} Commented on your post",
+            At=DateTime.UtcNow,
+            SenderId=commentorId,
+            ReceiverId=post.UserId
+        };
+
+        await _notificationRepository.AddNotification(notification);
+        await _notificationRepository.SaveChangesAsync();
 
 
     }
